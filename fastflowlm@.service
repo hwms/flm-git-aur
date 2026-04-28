@@ -1,0 +1,16 @@
+[Unit]
+Description=FastFlowLM XDNA2 OpenAI-compatible server for %i
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+Group=%i
+Environment=HOME=/home/%i
+LimitMEMLOCK=infinity
+ExecStart=/usr/bin/flm serve --host 127.0.0.1 --port 52625 --pmode powersaver --idle-unload 30
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
